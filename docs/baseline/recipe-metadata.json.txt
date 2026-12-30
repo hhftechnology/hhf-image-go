@@ -1,0 +1,19 @@
+{
+  "image": "11notes/go",
+  "name": "go",
+  "root": "/go",
+  "semver": {
+    "version": "1.27.5"
+  },
+  "readme": {
+    "description": "Build go apps with the default tooling present",
+    "parent": {
+      "image": "golang"
+    },
+    "built": {
+      "go": "https://github.com/golang/go"
+    }
+  },
+  "unraid": false,
+  "nobody": false
+}
