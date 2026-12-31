@@ -12,9 +12,9 @@ Reviewed recipe: [`3fc13f2e2ed1dd4909dfdee475e127c2949d070f`](https://github.com
 
 ## Provenance and license
 
-- Official source: <https://github.com/golang/go>
+- Upstream source repository: <https://github.com/golang/go>
 - Source revision: `f5502b774a978526436e7e00b1ddcdd37467d183`
-- Source digest: `sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa`
+- Base image OCI digest: `sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa`
 - Build foundation: official\-base\-derived
 - License and redistribution: Recipe MIT; Go, Git and all Alpine package licenses/source obligations require release review \(LICENSE and apk\-lock\)\.
 - Retain all applicable copyright, license and notice files. Public recipe source does not itself authorize binary redistribution.
@@ -27,13 +27,20 @@ Reviewed recipe: [`3fc13f2e2ed1dd4909dfdee475e127c2949d070f`](https://github.com
 
 ## Local build and test
 
-Use a native machine matching the selected platform and check out the exact reviewed recipe commit above. These commands build/test a local candidate; they do not publish it.
+Use a native machine matching the selected platform. Keep this documentation checkout (including any generated Compose file) and create a separate worktree at the exact reviewed recipe commit. These commands build/test a local candidate; they do not publish it.
+
+```sh
+git worktree add --detach ../hhf-image-go-reviewed 3fc13f2e2ed1dd4909dfdee475e127c2949d070f
+```
 
 **default:**
 
 ```sh
-docker build -f Dockerfile -t hhf-local/go:candidate .
-sh tests/smoke.sh hhf-local/go:candidate
+(
+  cd ../hhf-image-go-reviewed
+  docker build -f Dockerfile -t hhf-local/go:candidate .
+  sh tests/smoke.sh hhf-local/go:candidate
+)
 ```
 
 ## Verification evidence
